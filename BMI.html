@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>BMI Calculator</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: linear-gradient(to right, #56ab2f, #a8e063);
+            margin: 0;
+            padding: 0;
+        }
+
+        .container {
+            max-width: 400px;
+            margin: 60px auto;
+            background: #fff;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+            text-align: center;
+        }
+
+        h1 {
+            color: #333;
+        }
+
+        label {
+            display: block;
+            margin-top: 15px;
+            font-weight: bold;
+        }
+
+        input {
+            width: 100%;
+            padding: 10px;
+            margin-top: 5px;
+            font-size: 16px;
+            border-radius: 6px;
+            border: 1px solid #ccc;
+        }
+
+        button {
+            width: 100%;
+            padding: 12px;
+            margin-top: 20px;
+            font-size: 16px;
+            background: #56ab2f;
+            color: white;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: bold;
+        }
+
+        button:hover {
+            background: #f15208;
+        }
+
+        .result {
+            margin-top: 20px;
+            padding: 15px;
+            border-radius: 8px;
+            font-size: 18px;
+        }
+
+        footer {
+            margin-top: 15px;
+            color: #555;
+            font-size: 14px;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+    <h1>💪 BMI Calculator</h1>
+
+    <label>Weight (kg):</label>
+    <input type="number" id="weight" placeholder="Enter weight">
+
+    <label>Height (cm):</label>
+    <input type="number" id="height" placeholder="Enter height">
+
+    <button onclick="calculateBMI()">Calculate BMI</button>
+
+    <div class="result" id="output">
+        Your BMI result will appear here
+    </div>
+
+    <footer>
+        Stay healthy 🌱
+    </footer>
+</div>
+
+<script>
+function calculateBMI() {
+
+    let weight = document.getElementById("weight").value;
+    let height = document.getElementById("height").value;
+
+    if (weight === "" || height === "") {
+        document.getElementById("output").innerHTML =
+            "⚠️ Please enter both height and weight.";
+        return;
+    }
+
+    height = height / 100; // convert cm to meters
+    let bmi = (weight / (height * height)).toFixed(2);
+
+    let message = "";
+    let color = "";
+
+    if (bmi < 18.5) {
+        message = "Underweight 😟<br>Eat nutritious food and take care!";
+        color = "#ff9800";
+    }
+    else if (bmi >= 18.5 && bmi <= 24.9) {
+        message = "Normal weight 😊<br>Great! Keep maintaining your health.";
+        color = "#4caf50";
+    }
+    else if (bmi >= 25 && bmi <= 29.9) {
+        message = "Overweight ⚠️<br>Try regular exercise and balanced diet.";
+        color = "#ff5722";
+    }
+    else {
+        message = "Obese 🚨<br>Consult a doctor and adopt a healthy lifestyle.";
+        color = "#f44336";
+    }
+
+    document.getElementById("output").innerHTML =
+        `<b>Your BMI:</b> ${bmi}<br>${message}`;
+
+    document.getElementById("output").style.background = color;
+    document.getElementById("output").style.color = "white";
+}
+</script>
+
+</body>
+</html>
